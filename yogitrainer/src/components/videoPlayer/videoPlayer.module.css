@@ -1,0 +1,22 @@
+.videoContainer {
+    width: 100%;
+    /*
+    padding: 1rem 0;
+    */
+    background: #e1fff5;
+    background: linear-gradient(180deg, 
+        rgba(225, 255, 245, 1) 0%, 
+        rgba(255, 227, 253, 1)100%);    
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+video {
+    width: 100%;
+    height: auto;
+    /*
+    border-radius: 1rem;
+    */
+}
+  

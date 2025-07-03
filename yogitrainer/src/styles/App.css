@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'gaiaTrial';
+  src: url('./fonts/gaiaTrial.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'miskanOblique';
+  src: url('./fonts/miskanOblique.ttf') format('truetype');
+}
+
+.App {
+  background: #FFA3F6;
+  background: radial-gradient(circle, 
+    rgba(255, 163, 246, 1) 0%, 
+    rgba(218, 130, 255, 1) 11%, 
+    rgba(136, 0, 255, 1) 22%, 
+    rgba(0, 98, 255, 1) 33%, 
+    rgba(0, 204, 255, 1) 44%, 
+    rgba(0, 255, 247, 1) 55%, 
+    rgba(0, 255, 221, 1) 66%, 
+    rgba(171, 255, 207, 1) 77%, 
+    rgba(233, 255, 153, 1) 88%, 
+    rgba(255, 252, 153, 1) 99%);
+   /* background: #FFE3EB;
+    background: linear-gradient(180deg,
+      rgb(255, 234, 240) 0%,
+      rgb(255, 237, 251) 11%,
+      rgb(238, 235, 255) 22%,
+      rgb(237, 245, 255) 33%,
+      rgb(237, 253, 255) 44%,
+      rgb(235, 255, 240) 55%,
+      rgb(246, 255, 236) 66%,
+      rgb(255, 255, 236) 77%,
+      rgb(255, 243, 234) 88%,
+      rgb(255, 239, 239) 100%);*/
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+.body {
+  position: relative;
+  top: 6rem;
+}
