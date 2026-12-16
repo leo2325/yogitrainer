@@ -1,0 +1,121 @@
+/* =============== CONTENEUR DU SLIDER =============== */
+
+.slider_container {
+  position: absolute;
+  grid-column: 2 / 5;
+  grid-row: 2 / 5;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  z-index: 1;
+
+  contain: layout paint;
+}
+
+/* =============== PISTE ANIMÉE =============== */
+
+.slider_track {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+
+  width: max-content;
+  height: 100%;
+
+  will-change: transform;
+  animation: scroll linear infinite;
+}
+
+/* =============== SLIDES =============== */
+
+.slide {
+  flex: 0 0 auto;
+
+  height: 100%;
+  width: auto;
+
+  display: flex;
+  align-items: center;
+}
+
+/* =============== IMAGES =============== */
+
+.slider_img {
+  display: block;
+
+  height: 100%;
+  width: auto;
+  max-width: none;
+
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* =============== ANIMATION =============== */
+
+/*
+ * La piste contient deux séries identiques.
+ * On défile de la largeur de la première série.
+ */
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =============== TABLETTE =============== */
+@media (min-width: 640px) {
+  .slider_container {
+    grid-column: 4 / 8;
+    grid-row: 3 / 11;
+  }
+}
+/* =============== DESKTOP =============== */
+@media (min-width: 1240px) {
+  .slider_container {
+    grid-column: 5 / 9;
+    grid-row: 3 / 7;
+  }
+}
+@media (min-width: 1800px) {
+}
+
+/* =============== ACCESSIBILITÉ =============== */
+
+@media (prefers-reduced-motion: reduce) {
+  .slider_track {
+    animation: none;
+  }
+}
+.slider_container {
+  position: absolute;
+  grid-column: 2 / 5;
+  grid-row: 2 / 5;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  z-index: 1;
+
+  contain: layout paint;
+}
+
+/* Version adaptée aux popups */
+.slider_container:global(.stageSlider) {
+  position: relative;
+  grid-column: auto;
+  grid-row: auto;
+  width: 100%;
+  height: 100%;
+}

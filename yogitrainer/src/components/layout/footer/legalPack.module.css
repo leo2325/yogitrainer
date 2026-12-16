@@ -1,0 +1,51 @@
+
+.legalContent {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 0 1rem 1rem;
+  text-align: left;
+  overscroll-behavior: contain;
+}
+
+.legalContent section + section {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.legalContent h2 {
+  margin: 0.8rem 0 1rem;
+  color: var(--color-primary);
+}
+
+.legalContent h3 {
+  margin: 1rem 0 0.5rem;
+}
+
+.legalContent p {
+  margin: 0.5rem 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.footerLink {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-family: "Seaword", serif;
+  font-size: inherit;
+  font-weight: bolder;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footerLink:hover {
+  color: var(--color-accent);
+}
+
+.footerLink:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}

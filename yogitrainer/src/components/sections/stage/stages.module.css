@@ -1,0 +1,43 @@
+.stageType_container {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.stagesDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.stage_introduction p {
+  text-align: center;
+}
+.buttonCards_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.buttonCards_Image {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+ /* ===== XXLARGE DESKTOP ===== */
+ @media (min-width: 2499px) {
+  .buttonCards_container {
+    width: 100%;
+    height: 100%;
+    margin: 4rem auto;
+  }
+  .buttonCards_container h3 {
+    font-size: 4rem;
+  }
+  .retreat_introduction p {
+    font-size: 2rem;
+  }
+}

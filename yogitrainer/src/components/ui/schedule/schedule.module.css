@@ -1,0 +1,234 @@
+/* ACCORDION FLUIDE */
+
+.accordion{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .45s cubic-bezier(.4,0,.2,1);
+}
+
+.accordion.open{
+  max-height:400px;
+}
+
+/********** CONTAINER **********/
+.scheduleContainer {
+  margin: 0 auto;
+  padding: .4rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/********** DAY BLOCK **********/
+.scheduleDayBlock {
+  width: 100%;
+}
+
+.scheduleDayTitle {
+  font-size: 1.2rem;
+  color: var(--color-secondary);
+  margin: 0 auto;
+  text-transform: lowercase;
+  text-align: center;
+  position: relative;
+}
+
+/********** LESSON BLOCK **********/
+.lessonBlock {
+  margin: .8rem auto;
+  padding: .4rem auto;
+  border-radius: 2rem;
+}
+
+.lessonBlock:hover {
+  background: radial-gradient(
+    circle,
+    rgb(254, 252, 255) 10%,
+    rgba(242,255,252,1) 35%,
+    rgba(255,247,254,1) 65%,
+    rgba(255,255,255,1) 90%
+  );
+}
+
+/********** BUTTON LESSON **********/
+.scheduleLesson {
+  width: 100%;
+  padding: .4rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  background: transparent;
+  font-family: "Seaword", Times, serif;
+  text-transform: lowercase;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.scheduleLesson:hover {
+}
+
+
+/********** INFO **********/
+.scheduleInfo {
+  position: relative;  
+  color: var(--color-primary);
+  font-size: 1rem;
+}
+.scheduleTime {
+  font-weight: bolder;
+  color: var(--color-accent);
+}
+.scheduleTime, .scheduleInfoTitle, .scheduleInfoLocation {
+  margin: .2px;
+}
+
+/********** BOOKING OPTIONS WRAPPER (FIX IMPORTANT) **********/
+.bookingOptions {
+  padding: 0.4rem 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/********** CTA PRINCIPAL **********/
+.primaryBookingButton {
+  display: inline-block;
+  margin: 1.6rem auto ;
+  padding: 0.85rem 1.6rem;
+  background-color: var(--color-accent);
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 600;
+  border-radius: 2rem;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+
+
+.primaryBookingButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+.primaryBookingButton:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/********** PARTNERS ROW **********/
+.partnerRow {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0.4rem;
+
+  flex-wrap: wrap;
+}
+
+/********** PARTNER BUTTON **********/
+.partnerButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 4rem;
+  height: 4rem;
+  transition: transform 0.2s ease;
+}
+
+.partnerButton:hover {
+  transform: scale(1.1);
+}
+
+/********** LOGOS **********/
+.bookingLogo {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/********** ANIMATION **********/
+@keyframes bounceZoom {
+  0%,100% { transform: translateY(0) scale(1); }
+  20%,80% { transform: translateY(2px) scale(1.1); }
+  40%,60% { transform: translateY(1px) scale(1.05); }
+}
+
+.bounceZoom {
+  animation: bounceZoom 1.8s ease-in-out infinite;
+}
+
+/********** RESPONSIVE **********/
+/********** tablette **********/
+@media (min-width: 640px) {
+    .scheduleContainer {
+        width: 72%;
+        margin: 1.6rem auto;
+    }
+    .scheduleDayTitle {
+        font-size: 1.4rem;
+    }
+    .scheduleLesson {
+        padding: 1.2rem 0;
+    }
+    .scheduleTime, .scheduleInfoTitle, .scheduleInfoLocation {
+        margin: .4px;
+        font-size: 1.2rem;
+    }
+    .partnerRow {
+        margin: 1.6rem;
+        justify-content: center;
+        gap: 2rem;
+    }
+}
+/********** desktop **********/
+@media (min-width: 1240) {
+    .primaryBookingButton {
+        margin: .4rem auto ;
+      }
+    .scheduleTime, .scheduleInfoTitle, .scheduleInfoLocation {
+        font-size: 1rem;
+    }
+    .partnerRow {
+        margin: 1.2rem;
+        justify-content: space-evenly;
+    }
+}
+/********** large desktop **********/
+@media (min-width: 1800) {
+    .primaryBookingButton {
+        margin: .8rem auto ;
+        padding: 1.2rem 2.4rem;
+        border-radius: 4rem;
+    }
+    .scheduleDayTitle {
+        font-size: 1.6rem;
+    }
+    .scheduleTime, .scheduleInfoTitle, .scheduleInfoLocation {
+        font-size: 1.2rem;
+    }
+    .partnerRow {
+        margin: 2.4rem;
+    }
+    .bookingLogo {
+        width: 5rem;
+        height: 5rem;
+      }
+}
+/********** xxlarge desktop **********/
+@media (min-width: 2499) {
+
+    .scheduleDayTitle {
+        font-size: 2.8rem;
+    }
+    .scheduleTime, .scheduleInfoTitle, .scheduleInfoLocation {
+        font-size: 2rem;
+    }
+    .bookingLogo {
+        width: 6rem;
+        height: 6rem;
+      }
+}

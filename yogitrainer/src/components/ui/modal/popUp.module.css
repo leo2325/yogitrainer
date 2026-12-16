@@ -1,0 +1,559 @@
+/********** POP UP **********/
+/* Overlay */
+.popupOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow: hidden;
+}
+/* Conteneur principal */
+.popupContent {
+    background-color: white;
+    width: 88%;
+    height: 88%;
+    padding: .8rem .4rem;
+    position: relative;
+    cursor: default;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    /* Animation d'ouverture iOS */
+    animation: iosSpring 0.45s cubic-bezier(.22,1,.36,1);
+    transform-origin: center;
+}
+/* Bouton fermeture */
+.closeButton {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: .4rem;
+}
+.closeButton:hover {
+    color: var(--color-accent);
+    transform: scale(1.2);
+}
+/* Zone scrollable */
+.popupInner {
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    margin: .4rem auto;
+    max-height: 100%;
+    scrollbar-gutter: stable;
+}
+/* Scrollbar */
+.popupInner::-webkit-scrollbar {
+    width: .1rem;
+}
+.popupInner::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 180, 174, 0.467);
+}
+/* ===== ÉLÉMENTS INTERNES ===== */
+.popUp_redirectionLink {
+    width: 100%;
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.2s ease;
+}
+.popUp_redirectionLink:hover {
+    color: var(--color-secondary);
+}
+.popUp_coverImg {
+    width: 96%;
+    height: 280px;
+    object-fit: cover;
+    margin-bottom: .8rem;
+}
+.popUp_fullImg {
+    width: 88%;
+    object-fit: cover;
+    margin: .8rem auto;
+}
+.popUp_icons {
+    width: 100%;
+    color: var(--color-accent);
+    font-size: 1.2rem;
+    display: inline-block;
+    animation: bounceZoom 1.8s ease-in-out infinite;
+}
+.popUp_icons_white {
+    width: 100%;
+    color: white;
+    font-size: 1.2rem;
+    display: inline-block;
+    animation: bounceZoom 1.8s ease-in-out infinite;
+}
+.popUp_descriptionContainer {
+    border-top: .2px dotted var(--color-primary);
+    border-bottom: .2px dotted var(--color-primary);
+    margin: 1.2rem;
+    padding: 1.2rem 0;
+}
+.popUp_reservationContainer {
+    margin: 1.2rem;
+}
+.popUp_reservationContainer p {
+    font-size: .8rem;
+}
+.popUp_pricingContainer {
+    margin: 1.2rem;
+}
+.popUp_mainTitle {
+    margin: .8rem auto;
+    font-size: 2rem;
+    font-weight: bolder;
+    text-align: center;
+}
+.popUp_location {
+    color: var(--color-primary);
+    font-weight: bolder;
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+}
+.popUp_description {
+    color: var(--color-primary);
+    font-size: 1rem;
+    text-align: left;
+    white-space: pre-line;
+}
+/* ===== PRICING ===== */
+.pricingWrapper {
+    margin: 2rem auto 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 1.8rem;
+    background: linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(225, 255, 246, 0.9) 40%,
+        rgba(255, 227, 250, 0.9) 60%,
+        rgba(255, 255, 255, 0.9) 100%
+    );  }
+/* titre principal */
+.pricingTitle {
+    font-size: 1.6rem;
+    text-align: center;
+    margin: .4rem;
+}  
+/* info places */
+.placesInfo {
+    margin: .4rem;
+    text-align: center;
+    font-size: 1.2rem;
+}
+/* groupe */
+.priceGroup {
+    width: 80%;
+    margin: .8rem auto ;
+    background-color: white;
+    padding: .8rem;
+    border-radius: 1.6rem;
+}
+/* titre groupe */
+.priceGroupTitle {
+    color: var(--color-accent);
+    font-size: 1.2rem;
+}  
+.priceGroupTitle h4 {
+    margin: .4rem auto 0;
+}
+.priceGroupSubtitle {
+    font-size: 1rem;
+    margin: 0 auto .4rem;
+}  
+/* grille cartes */
+.pricingContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .8rem;
+}
+  /* carte prix */
+  .priceCard {
+    border-radius: 1.2rem;
+    text-align: center;
+    background: linear-gradient(
+      145deg,
+      rgba(252, 198, 255, 0.219),
+      rgba(186, 189, 255, 0.467)
+    );  }
+    .priceCard{
+        transition: transform .25s ease, box-shadow .25s ease;
+    }  
+    .priceCard:hover{
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    }
+    .priceCard{
+        animation: priceFade .5s ease;
+    }
+      
+      @keyframes priceFade{
+        from{
+          opacity:0;
+          transform: translateY(6px);
+        }
+        to{
+          opacity:1;
+          transform: translateY(0);
+        }
+    }
+/* early bird */
+.earlyBirdCard {
+    border: 1px solid var(--color-accent)
+}  
+/* texte */
+.priceLabel {
+    font-size: .8rem;
+    margin-bottom: .2rem;
+}  
+.priceValue {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+/* ===== PLANNING ===== */
+.scheduleContainer {
+    margin: .8rem auto;
+}
+.scheduleDayBlock {
+    margin: .8rem auto;
+}
+.scheduleDay_title {
+    font-size: 1.6rem;
+    color: var(--color-secondary);
+    margin: .4rem auto;
+    text-transform: lowercase;
+    font-weight: lighter;
+    text-align: center;
+}
+.lessonBlock {
+    width: 88%;
+    margin: .4rem auto;
+    border-radius: .8rem;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,1) 10%,
+        rgba(242,255,252,1) 35%,
+        rgba(255,247,254,1) 65%,
+        rgba(255,255,255,1) 90%
+    );
+}
+.scheduleLesson {
+    width: 96%;
+    margin: .4rem auto;
+    padding: 1.2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    background: transparent;
+    font-family: "Seaword", Times, serif;
+    text-transform: lowercase;
+    color: var(--color-primary);
+}
+.scheduleTime {
+    width: 20%;
+    font-weight: bolder;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+/* ===== ACCORDÉON ===== */
+.bookingOptionsWrapper {
+    width: 100%;
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        grid-template-rows 0.55s cubic-bezier(.4,0,.2,1),
+        opacity 0.35s ease;
+}
+.bookingOptionsWrapper.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+.bookingOptions {
+    overflow: hidden;
+    transform: translateY(-6px);
+    transition: transform 0.45s ease;
+}
+.bookingOptionsWrapper.open .bookingOptions {
+    transform: translateY(0);
+}
+/* ===== BOUTONS ===== */
+.bookingButton {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: var(--color-accent);
+    padding: .8rem .4rem 1.6rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bolder;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.bookingButton:hover {
+    transform: scale(1.1);
+}
+.bookingIntro {
+    margin: 0 auto;
+    color: var(--color-secondary);
+    font-size: .8rem;
+    font-style: italic;
+}
+/* ===== HANDLE SWIPE ===== */
+.popupHandle {
+    width: 40px;
+    height: 5px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    margin: 8px auto;
+}
+.reservation_imgBottomContainer {
+    width: 100%;
+    height: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.reservation_imgBottom {
+    margin: 0 auto;
+    width: 40%;
+}
+.popUp_address {
+    margin: 1rem 0;
+    font-style: normal;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .reservationButton {
+    display: inline-block;
+    margin: 1.6rem auto ;
+    padding: 0.85rem 1.6rem;
+    background-color: var(--color-accent);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 2rem;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  
+  .popUp_schedule {
+    margin: 1rem 0;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .stageGallery {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    margin: 1.5rem 0;
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+  
+  .stageGallery :global(.stageSlider) {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+/* ===== ANIMATIONS ===== */
+
+@keyframes iosSpring {
+    0% {
+        transform: scale(0.92);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.02);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes bounceZoom {
+    0%,100% { transform: translateY(0) scale(1); }
+    20%,80% { transform: translateY(2px) scale(1.1); }
+    40%,60% { transform: translateY(1px) scale(1.05); }
+}
+
+.bounceZoom {
+    animation: bounceZoom 1.8s ease-in-out infinite;
+}
+
+/* ===== RESPONSIVE ===== */
+/* ===== TABLETTE ===== */
+@media (min-width: 640px) {
+    .popupInner {
+        max-width: 88%;
+    }
+    .popUp_mainTitle {
+        margin: 1.6rem auto;
+    }
+    .scheduleContainer {
+        width: 56%;
+        margin: 1.6rem auto;
+    }
+    .stageGallery {
+        width: 88%;
+        height: 24rem;
+        margin: 2.4rem auto;
+      }
+    .popUp_coverImg {
+        width: 80%;
+        height: 240px;
+    }
+    .closeButton {
+        margin-top: .8rem;
+        margin-right: 2rem;
+    }
+}
+/* ===== DESKTOP ===== */
+@media (min-width: 1240) {
+    .popUp_mainTitle {
+        margin: 1.2rem auto;
+        font-size: 1.6rem;
+    }
+    .popUp_location {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+    }
+    .popUp_descriptionContainer {
+        width: 72%;
+        margin: 1.2rem auto;
+    }
+    .popUp_subtitles{
+        font-size: 1.2rem;
+    }
+    .popUp_description {
+        font-size: .8rem;
+    }
+    .popUp_fullImg {
+        width: 72%;
+        margin: 1.6rem auto;
+    }
+    .popUp_coverImg {
+        width: 50%;
+        height: 240px;
+    }
+    .scheduleContainer {
+        width: 80%;
+    }
+    .popUp_icons, .popUp_icons_white {
+        font-size: 1.4rem;
+    }
+}
+/* ===== LARGE DESKTOP ===== */
+@media (min-width: 1800px) {
+    .popupInner {
+        width: 64rem
+    }
+    .popupContent {
+        width: 80%;
+    }
+    .popUp_mainTitle {
+        font-size: 2rem;
+    }
+    .popUp_reservationContainer p {
+        font-size: 1rem;
+    }
+    .stageGallery {
+        width: 72%;
+    }
+    .popUp_subtitles{
+        width: 80%;
+        margin: 2.4rem auto;
+        font-size: 1.4rem;
+    }
+    .popUp_location, .date {
+        font-size: 1.2rem;
+    }
+    .popUp_subtitles{
+        font-size: 1.4rem;
+    }
+    .popUp_description {
+        width: 80%;
+        margin: 0 auto;
+        font-size: 1.2rem;
+    }
+    .popUp_fullImg {
+        width: 72%;
+        margin: 1.6rem auto;
+    }
+    .popUp_coverImg {
+        width: 40%;
+        height: 300px;
+    }
+    .scheduleContainer {
+        width: 100%;
+    }
+    .popUp_schedule, .popUp_address {
+        font-size: 1rem;
+    }
+    .popUp_icons, .popUp_icons_white {
+        font-size: 1.6rem;
+    }
+      
+}
+/* ===== XXLARGE DESKTOP ===== */
+@media (min-width: 2499px) {
+    .popupInner {
+        width: 88rem
+    }
+    .popUp_coverImg {
+        width: 64rem;
+        height: 32rem;
+    }
+    .popUp_mainTitle {
+        font-size: 4rem;
+    }
+    .popUp_description {
+        font-size: 2rem;
+    }
+    .stageGallery {
+        width: 64%;
+    }
+    .popUp_subtitles{
+        margin: 3.2rem auto;
+        font-size: 2rem;
+    }
+    .popUp_reservationContainer p {
+        font-size: 1.4rem;
+    }
+    .popUp_schedule, .popUp_address {
+        font-size: 2rem;
+    }
+    .popUp_location, .date {
+        font-size: 2rem;
+    }
+    .popUp_icons, .popUp_icons_white {
+        font-size: 2.4rem;
+    }
+}

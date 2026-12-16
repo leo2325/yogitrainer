@@ -1,0 +1,1 @@
+var e={patch:`_patch_30aem_3`,patchNew:`_patchNew_30aem_14`,stickerToday:`_stickerToday_30aem_20`,stickerNext:`_stickerNext_30aem_31`,stickerLogoMauve:`_stickerLogoMauve_30aem_39`,iconBounce:`_iconBounce_30aem_44`,bounceZoom:`_bounceZoom_30aem_1`};export{e as t};

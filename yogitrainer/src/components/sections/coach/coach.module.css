@@ -1,0 +1,82 @@
+/* =============== SECTION COACH =============== */
+.coachType_container {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+/* =============== CONTENU =============== */  
+.coachContent {
+    width: 100%;
+    color: var(--color-primary);
+    font-weight: bolder;
+    font-size: 1rem;
+}
+.coachContent article {
+    width: 100%;
+}  
+.coachContent article p {
+    margin: 0;
+}  
+.coachContent article ul {
+    margin: 0 auto;
+}  
+.coachContent blockquote {
+    width: 100%;
+}  
+.coachContent figure {
+    display: flex;
+    justify-content: center;
+    width: 56%;
+    margin: 0 auto;
+}  
+.coachContent img {
+    display: block;
+    width: 76%;
+    height: auto;
+}  
+/* =============== CITATION D'INTRODUCTION =============== */  
+.shortQuote {
+    font-style: italic;
+    text-align: center;
+}  
+/* =============== TEXTE ET ILLUSTRATIONS =============== */  
+.contentUnderpart {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}  
+.contentUnderpart p {
+    flex: 3;
+    margin: 0 auto;
+}  
+.contentUnderpart figure {
+    flex: 2;
+    margin: 0 auto;
+}  
+/* =============== RESPONSIVE =============== */  
+@media (min-width: 1240px) {
+    .coachContent {
+        font-size: .8rem;
+    }
+    .contentUnderpart {
+        margin: .4rem auto;
+        display: block;
+    }
+    .contentUnderpart figure {
+        display: none;
+    }  
+
+}
+@media (min-width: 1800px) {
+    .coachContent {
+        font-size: 1rem;
+    }
+    .contentUnderpart {
+        margin: .8rem auto;
+    }
+}
+@media (min-width: 2499px) {
+    .coachContent {
+        font-size: 2rem;
+    }
+}

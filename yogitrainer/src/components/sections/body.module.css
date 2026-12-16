@@ -1,0 +1,314 @@
+/***=============== VERSION TEST : 375 X 812 =======================***/
+/***=============== CONTENU =======================***/
+.contentContainerOpen {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    color: var(--color-primary);
+    font-weight: bolder;
+    font-size: 1rem;
+    opacity: 1;
+    overflow: visible;
+}
+.coachType_container .contentContainerOpen img {
+    width: 76%;
+    height: auto;
+}
+.contentContainerOpen img {
+    display: block;
+}
+.place {
+    white-space: pre-line;
+}
+
+/***=============== CONTENEURS COMMUNS =======================***/
+.coachType_container {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+.sectionToggle {
+    all: unset;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+/***=============== HERO / GRILLE =======================***/
+.gridSection {
+    width: 100%;
+    min-height: 100vh;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+}
+/*** Animation ***/
+.reveal {
+    animation: sectionFade 0.8s ease forwards;
+}
+@keyframes sectionFade {
+        from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/***=============== IMAGE HERO =======================***/
+.gridSection_background {
+    grid-column: 2 / 5;
+    grid-row: 2 / 5;
+    width: 100%;
+    height: 88%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+:global(figcaption) {
+    display: none;
+}
+/***=============== TITRES HERO =======================***/
+.gridSection_title {
+    grid-column: 2 / 5;
+    text-align: center;
+    z-index: 2;
+    margin: 0;
+    color: var(--color-primary);
+    font-size: 2.8rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.titleTop {
+    grid-row: 1 / 3;
+    z-index: 200;
+}
+.titleMid {
+    grid-row: 3 / 5;
+}
+.titleBottom {
+    grid-row: 4 / 6;
+}
+/***=============== CONTENU DÉPLIANT =======================***/
+.contentContainer {
+    width: 80%;
+    margin: 0 auto;
+    border-top: 1px dotted var(--color-primary);
+    border-bottom: 1px dotted var(--color-primary);
+    color: var(--color-primary);
+    font-weight: bolder;
+    font-size: 1rem;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+    max-height 0.7s ease,
+    opacity 0.7s ease;
+}
+.show {
+    max-height: 2000px;
+    opacity: 1;
+}
+.hide {
+    max-height: 0;
+    opacity: 0;
+}
+/*** Images du contenu ***/
+.contentContainer img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+/*** Listes ***/
+.contentContainer ul {
+    width: 96%;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+    list-style: none;
+}
+/*** Typographie ***/
+.contentContainer li {
+    font-size: 0.8rem;
+}
+.contentContainer strong {
+    font-size: 0.8rem;
+    font-weight: bolder;
+}
+.contentContainer em {
+    font-size: 0.7rem;
+}
+.contentContainer blockquote {
+    color: rgb(0, 45, 80);
+    width: 100%;
+    margin: 1.6rem auto;
+}
+.contentContainer blockquote p {
+    font-style: italic;
+    margin: 0 auto;
+}
+.shortQuote {
+    font-style: italic;
+    text-align: center;
+}
+/*** Mise en page partagée ***/
+.contentUnderpart {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.contentUnderpart p {
+    flex: 3;
+    margin: 0 auto;
+}
+.contentUnderpart figure {
+    flex: 2;
+    margin: 0 auto;
+}
+/***=============== YOGA =======================***/
+.active {
+    transform: scale(1.08);
+}
+.open {
+    max-height: 600px;
+    opacity: 1;
+    padding: 1.6rem 0.8rem;
+}
+
+
+
+.stickerLogoMauve_container {
+    grid-column: 2 / 5;
+    grid-row: 4 / 4;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+}
+
+
+/***=============== RESPONSIVE =======================***/
+
+/***=============== TABLETTES =======================***/
+@media (min-width: 640px) {
+    .gridSection {
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-rows: repeat(12, 1fr);
+    }
+    .gridSection_background {
+        grid-column: 4 / 8;
+        grid-row: 4 / 10;
+        height: 100%;
+    }
+    .gridSection_title {
+        grid-column: 4 / 8;
+        font-size: 3.2rem;
+        transition: transform 0.2s ease;
+    }
+    .titleTop {
+        grid-row: 3 / 5;
+    }
+    .titleMid {
+        grid-row: 7 / 9;
+    }
+    .titleBottom {
+        grid-row: 8 / 10;
+    }
+    .stickerLogoMauve_container {
+        grid-column: 4 / 8;
+        grid-row: 8 / 10;
+    }
+} 
+/***===============          DESKTOP          =======================***/
+@media (min-width: 1240px) {
+    .gridSection {
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(6, 1fr);
+    }
+    .gridSection_background {
+        grid-column: 6 / 8;
+        grid-row: 3 / 7;
+        object-position: 40% 50%;
+        height: 80%;
+    }
+    .gridSection_title {
+        grid-column: 5 / 9;
+        grid-row: 4 / 6;
+        font-size: 2.4rem;
+    }
+    .titleTop {
+        grid-row: 2 / 4;
+    }
+    .titleMid {
+        grid-row: 4 / 6;
+    }
+    .titleBottom {
+        grid-row: 5 / 7;
+    }
+    .stickerLogoMauve_container {
+        width: 100%;
+        grid-column: 5 / 9;
+        grid-row: 5 / 7;
+    }
+    .contentContainerOpen {
+        font-size: .8rem;
+    }
+    .contentUnderpart {
+        display: block;
+    }
+}
+/***===============          LARGE DESKTOP          =======================***/
+@media (min-width: 1800px) {
+    .gridSection {
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(8, 1fr);
+    }
+    .gridSection_background {
+        grid-column: 6 / 8;
+        grid-row: 3 / 8;
+        height: 100%;
+    }   
+    .gridSection_title {
+        grid-column: 5 / 9;
+        font-size: 3.2rem;
+    }  
+    .titleTop {
+        grid-row: 2 / 4;
+    } 
+    .titleMid {
+        grid-row: 6 / 7;
+    }
+    .titleBottom {
+        grid-row: 7 / 9;
+    }
+    .contentContainerOpen {
+        font-size: 1rem;
+    }
+    .stickerLogoMauve_container {
+        width: 100%;
+        grid-column: 5 / 9;
+        grid-row: 6 / 9;
+    }
+} 
+/***===============          XXLARGE DESKTOP          =======================***/
+@media (min-width: 2499px) {
+    .gridSection_title {
+        font-size: 4.8rem;
+    }  
+    .contentContainerOpen {
+        font-size: 2rem;
+    }
+}  

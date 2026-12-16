@@ -1,4 +1,36 @@
-body {
-  margin: 0;
+/********* FONTS **********/
+@font-face {
+    font-family: 'Seaword';
+    src: url('./fonts/Seaword.woff2') format('woff2');
+    font-display: swap;
 }
-
+/********* VARIABLES **********/
+:root {
+    --color-primary: rgb(21, 0, 0);  
+    --color-secondary: rgb(0, 136, 138);
+    --color-accent: #ff00ee;
+}
+/********* STYLE GÉNÉRAL **********/
+html {
+    scroll-behavior: smooth;
+    font-family: "Seaword", Times, serif;
+    text-transform: lowercase; 
+    /*
+    scroll-snap-type: y proximity;
+    */
+}
+html.no-snap {
+    scroll-snap-type: none;
+}
+body{
+    margin: 0;
+}
+.body {
+    position: relative;
+    z-index: 60;  
+    margin: 0;
+}
+@media (min-width: 640px) {
+}
+@media (min-width: 1240px) {
+}

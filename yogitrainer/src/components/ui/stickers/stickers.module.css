@@ -1,0 +1,120 @@
+/***=============== PATCHS =======================***/
+/* Style commun à tous les patchs */
+.patch {
+    position: absolute;
+    width: 104px;
+    height: auto;
+    z-index: 5;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+}
+/***=============== VARIANTES =======================***/
+/* NEW */
+.patchNew {
+    top: 40%;
+    right: 8%;
+    transform: rotate(15deg);
+}
+/* TODAY */
+.stickerToday {
+  position: absolute;
+  width: 4rem;
+  height: auto;
+  left: 8%;
+  top: -16px;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  z-index: 5;
+}
+/* NEXT */
+.stickerNext {
+  width: 6rem;
+  height: auto;
+  transform: rotate(-2deg);
+  pointer-events: none;
+  z-index: 5;
+}
+/* LOGO MAUVE */
+.stickerLogoMauve {
+    width: 14rem;
+    height: auto;
+}
+/***** ================= ICON ANIMATION ================= *****/
+.iconBounce {
+  animation: bounceZoom 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+    @keyframes bounceZoom {
+        0%, 100% {
+            translate: 0 0;
+            scale: 1;
+        }
+        50% {
+            translate: 0 -8px;
+            scale: 1.05;
+        }
+}
+/***=============== RESPONSIVE =======================***/ 
+@media (min-width: 640px) {
+    .patch {
+        width: 6rem;
+    }
+    .patchNew {
+        width: 8rem;
+        right: 24%;
+    }
+    .stickerToday {
+        left: 8%;
+        top: -16px;
+        width: 4rem;
+    }
+    .stickerLogoMauve {
+        width: 20rem;
+        height: auto;
+    }
+  }
+  @media (min-width: 1240px) {
+    .patchNew {
+        width: 6rem;
+        right: 36%;
+    }
+    .stickerLogoMauve {
+        width: 16rem;
+        height: auto;
+    }
+    .stickerToday {
+        width: 4rem;
+    }
+    .stickerNext {
+        width: 6rem;
+    }
+  }
+  @media (min-width: 1800px) {
+    .patchNew {
+        right: 40%;
+    }
+    .stickerLogoMauve {
+        width: 24rem;
+    }
+    .stickerLogoMauve {
+        width: 32rem;
+    }
+    .stickerToday {
+        width: 6rem;
+    }
+    .stickerNext {
+        width: 8rem;
+    }
+  }
+@media (min-width: 2499px) {
+    .stickerLogoMauve {
+        width: 32rem;
+    }
+    .stickerToday {
+        width: 8rem;
+    }
+    .stickerNext {
+        width: 12rem;
+    }
+}

@@ -1,0 +1,71 @@
+/* Contenu superposé à l'image */
+.yogaType_content {
+  grid-column: 1 / 6;
+  grid-row: 2 / 5;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+/* Liste des yogas */
+.yogaType_list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    width: 100%;
+    height: 80%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+/* Chaque nom */
+.yogaItem {
+  margin: 0;
+  padding: 0;
+}
+.yogaType_label {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: bolder;
+  text-align: center;
+}
+
+/* Tablettes */
+@media (min-width: 640px) {
+  .yogaType_content {
+    grid-column: 4 / 8;
+    grid-row: 3 / 10;
+  }
+}
+/* Ordinateurs */
+@media (min-width: 1240px) {
+  .yogaType_content {
+    grid-column: 6 / 8;
+    grid-row: 3 / 6;
+  }
+  .yogaType_label {
+    font-size: 1rem;
+  }
+}
+/* Grands Ordinateurs */
+@media (min-width: 1800px) {
+  .yogaType_content {
+    grid-row: 3 / 8;
+  }
+  .yogaType_label {
+    font-size: 1.2rem;
+  }
+}
+/* Très Grands Ordinateurs */
+@media (min-width: 2499px) {
+  .yogaType_label {
+    font-size: 2rem;
+  }
+}

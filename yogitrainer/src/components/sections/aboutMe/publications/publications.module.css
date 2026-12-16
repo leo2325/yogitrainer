@@ -1,0 +1,27 @@
+.espritYoga_img1 {
+    display: block;
+    width: 48%;
+    height: auto;
+    margin: 2.4rem auto 1.2rem;
+}
+@media (min-width: 640px) {
+    .espritYoga_img1 {
+        width: 32%;
+        margin: 0 auto;
+    }
+}
+@media (min-width: 1240px) {
+    .espritYoga_img1 {
+        width: 24%;
+    }
+}
+@media (min-width: 1800px) {
+    .espritYoga_img1 {
+        width: 32%;
+    }
+}
+@media (min-width: 2499px) {
+    .espritYoga_img1 {
+        width: 40%;
+    }
+}
